@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-panel" aria-labelledby="page-title">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h1 id="page-title">Todo List</h1>
+          </div>
+          <div class="progress-pill" aria-live="polite">
+            <span id="completed-count">0</span>/<span id="total-count">0</span>
+          </div>
+        </div>
+
+        <form class="todo-form" id="todo-form">
+          <label class="sr-only" for="todo-input">新增待办</label>
+          <input
+            id="todo-input"
+            name="todo"
+            type="text"
+            maxlength="80"
+            autocomplete="off"
+            placeholder="添加一个待办事项..."
+            required
+          />
+          <button type="submit" aria-label="添加待办">+</button>
+        </form>
+
+        <div class="toolbar" aria-label="待办筛选">
+          <button class="filter-btn active" type="button" data-filter="all">全部</button>
+          <button class="filter-btn" type="button" data-filter="active">进行中</button>
+          <button class="filter-btn" type="button" data-filter="completed">已完成</button>
+        </div>
+
+        <ul class="todo-list" id="todo-list" aria-label="待办列表"></ul>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p>还没有待办事项</p>
+          <span>写下第一件要完成的事。</span>
+        </div>
+
+        <footer class="panel-footer">
+          <span id="active-count">0 项进行中</span>
+          <button id="clear-completed" type="button">清空已完成</button>
+        </footer>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
